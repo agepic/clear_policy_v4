@@ -1,16 +1,92 @@
+/*
+ * =============================================================================
+ * GLOBAL CSS — app/globals.css
+ * =============================================================================
+ *
+ * This file contains styles that apply to the ENTIRE app.
+ * It's imported in layout.tsx, so every page gets these styles automatically.
+ *
+ * WHAT'S IN HERE:
+ * 1. Tailwind CSS import — gives us all the utility classes (like "flex", "text-sm", etc.)
+ * 2. Arabic font (@font-face) — loads the "Al Mohanad" font for Arabic text
+ * 3. CSS Variables (custom properties) — define the color theme for the app
+ * 4. Body styles — set the base font and background
+ * 5. RTL overrides — special styles for when the app is in Arabic (right-to-left)
+ * 6. Reset styles — remove default browser styling from links and buttons
+ *
+ * CSS VARIABLES EXPLAINED:
+ * CSS variables are like "named colors" you can reuse everywhere.
+ * Instead of writing "#16a34a" every time you want green, you write
+ * "var(--accent)" and it automatically uses the green you defined here.
+ * This makes it easy to change the entire color scheme in one place.
+ * =============================================================================
+ */
+
+/* Import Tailwind CSS — this gives us all the utility classes we use throughout the app */
 @import "tailwindcss";
 
+/*
+ * ARABIC FONT: "Al Mohanad"
+ * @font-face tells the browser: "Hey, I have a custom font. Here's where to find it."
+ * We load two weights:
+ *   - 400 (Regular) → for normal text
+ *   - 700 (Bold) → for headings and emphasis
+ *
+ * font-display: swap → show text immediately with a fallback font, then swap in
+ * the custom font when it's loaded. This prevents invisible text while loading.
+ *
+ * The font files should be placed in public/fonts/ folder.
+ * .woff2 is a modern compressed font format (smaller file size).
+ * .ttf is an older format used as a fallback for older browsers.
+ */
+@font-face {
+  font-family: "Al Mohanad";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    url("/fonts/AlMohanad-Regular.woff2") format("woff2"),
+    url("/fonts/AlMohanad-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Al Mohanad";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src:
+    url("/fonts/AlMohanad-Bold.woff2") format("woff2"),
+    url("/fonts/AlMohanad-Bold.ttf") format("truetype");
+}
+
+/*
+ * :root means "the top-level element" (the <html> tag).
+ * Variables defined here are available EVERYWHERE in the CSS.
+ *
+ * COLOR SCHEME:
+ * --background    → the page background color (warm white)
+ * --foreground    → the main text color (very dark blue-gray)
+ * --accent        → the primary brand color (green) — used for buttons, badges, etc.
+ * --accent-2      → a secondary color (teal) — used for section headers
+ * --accent-soft   → a very light version of the accent (used for hover effects, backgrounds)
+ * --accent-2-soft → a very light teal (used for gradient effects)
+ * --border-subtle → a light gray for borders (barely visible, keeps things clean)
+ */
 :root {
-  /* Soft, comfortable light theme */
-  --background: #f8faf9; /* warm white */
-  --foreground: #0f172a; /* slate-900 */
-  --accent: #16a34a; /* primary green */
-  --accent-2: #0f766e; /* complementary teal */
+  --background: #f8faf9;
+  --foreground: #0f172a;
+  --accent: #16a34a;
+  --accent-2: #0f766e;
   --accent-2-soft: #ccfbf1;
   --accent-soft: #dcfce7;
   --border-subtle: #e2e8f0;
 }
 
+/*
+ * @theme inline tells Tailwind CSS to register these as theme colors.
+ * This means you can use them in Tailwind classes like "bg-background",
+ * "text-foreground", "font-sans", and "font-mono".
+ */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -18,6 +94,12 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/*
+ * BODY STYLES
+ * These apply to all text on the page.
+ * The font-family list is a "font stack" — the browser tries each font in order.
+ * If Geist Sans isn't available, it falls back to system-ui, then Apple's font, etc.
+ */
 body {
   background: var(--background);
   color: var(--foreground);
@@ -25,11 +107,40 @@ body {
     "Segoe UI", sans-serif;
 }
 
+/*
+ * RTL (RIGHT-TO-LEFT) STYLES
+ * When the app is in Arabic, the <html> tag gets dir="rtl".
+ * These styles override the font to use "Al Mohanad" (the Arabic font)
+ * as the primary font, with Geist Sans as a fallback for Latin characters.
+ */
+html[dir="rtl"] body {
+  font-family: "Al Mohanad", var(--font-geist-sans), system-ui, sans-serif;
+  font-weight: 400;
+}
+
+/* In Arabic mode, make bold/strong text use font-weight 700 */
+html[dir="rtl"] body :is(strong, b, .font-bold) {
+  font-weight: 700;
+}
+
+/* Tailwind's "font-semibold" (weight 600) doesn't look great with Al Mohanad,
+   so we bump it up to 700 (bold) in Arabic mode */
+html[dir="rtl"] body .font-semibold {
+  font-weight: 700;
+}
+
+/*
+ * RESET STYLES
+ * Remove default browser styling from links and buttons so we can style them ourselves.
+ */
+
+/* Links: remove underline and inherit the parent's text color */
 a {
   color: inherit;
   text-decoration: none;
 }
 
+/* Buttons: use the same font as the rest of the page */
 button {
   font: inherit;
 }

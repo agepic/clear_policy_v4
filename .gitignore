@@ -30,6 +30,9 @@ pnpm-debug.log*
 # allow safe template env file to be committed
 !.env.example
 
+# local auth user store (txt)
+data/
+
 # deployment / platform
 .vercel/
 

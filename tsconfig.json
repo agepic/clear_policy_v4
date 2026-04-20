@@ -1,34 +1,87 @@
+/*
+ * =============================================================================
+ * TYPESCRIPT CONFIGURATION — tsconfig.json
+ * =============================================================================
+ *
+ * TypeScript is a "superset" of JavaScript that adds TYPE CHECKING.
+ * It catches bugs BEFORE you run your code by making sure you don't
+ * accidentally pass a number where a string is expected, etc.
+ *
+ * This file tells the TypeScript compiler HOW to process your code.
+ *
+ * WHAT EACH OPTION DOES (explained simply):
+ * =============================================================================
+ */
 {
   "compilerOptions": {
+    // "target" = what version of JavaScript to output.
+    // ES2017 is modern enough for all current browsers.
     "target": "ES2017",
+
+    // "lib" = which built-in types TypeScript should know about.
+    // "dom" = browser APIs (document, window, etc.)
+    // "dom.iterable" = lets you loop over DOM collections
+    // "esnext" = the latest JavaScript features
     "lib": ["dom", "dom.iterable", "esnext"],
+
+    // Allow importing .js files (not just .ts files)
     "allowJs": true,
+
+    // Don't type-check code inside node_modules (it's third-party, not ours)
     "skipLibCheck": true,
+
+    // Enable ALL strict type-checking rules (catches more bugs)
     "strict": true,
+
+    // Don't actually output .js files — Next.js handles the compilation itself
     "noEmit": true,
+
+    // Makes it easier to import CommonJS modules (older format) in ES modules (newer format)
     "esModuleInterop": true,
+
+    // Use the modern ES module system (import/export)
     "module": "esnext",
+
+    // How TypeScript finds imported modules — "bundler" works with Next.js's build system
     "moduleResolution": "bundler",
+
+    // Allow importing .json files as modules
     "resolveJsonModule": true,
+
+    // Treat each file as its own module (required for Next.js)
     "isolatedModules": true,
+
+    // Use React 17+ JSX transform (no need to import React in every file)
     "jsx": "react-jsx",
+
+    // Speed up subsequent builds by caching type-check results
     "incremental": true,
+
+    // Next.js plugin for enhanced TypeScript support
     "plugins": [
       {
         "name": "next"
       }
     ],
+
+    // PATH ALIASES: "@/*" maps to the project root.
+    // So instead of writing "../../lib/llm", you can write "@/lib/llm"
+    // Much cleaner and doesn't break when you move files around.
     "paths": {
       "@/*": ["./*"]
     }
   },
+
+  // INCLUDE: Which files TypeScript should check
   "include": [
-    "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx",
-    ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts",
-    "**/*.mts"
+    "next-env.d.ts",        // Next.js type declarations
+    "**/*.ts",               // All .ts files
+    "**/*.tsx",              // All .tsx files (React components)
+    ".next/types/**/*.ts",   // Next.js generated types
+    ".next/dev/types/**/*.ts", // Next.js dev types
+    "**/*.mts"               // All .mts files (ES module TypeScript)
   ],
+
+  // EXCLUDE: Which folders to skip (node_modules is third-party code)
   "exclude": ["node_modules"]
 }
